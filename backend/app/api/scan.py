@@ -5,7 +5,7 @@ from backend.app.services.tech_detector import detect_technologies
 from backend.app.services.recon import run_recon
 from backend.app.services.security_headers import scan_security_headers
 from backend.app.services.findings import analyze_findings
-
+from backend.app.services.vulnerability_intel import analyze_vulnerabilities
 
 router = APIRouter(
     prefix="/scan",
@@ -44,6 +44,9 @@ def full_scan(request: ScanRequest):
             all_technologies.extend(
                 asset.get("technologies", [])
             )
+    vulnerability_results = analyze_vulnerabilities(
+        all_technologies
+    )
 
     header_results = []
 
@@ -99,11 +102,12 @@ def full_scan(request: ScanRequest):
     }
 
     return {
-        "target": request.target,
-        "recon": recon_result,
-        "security_headers": header_results,
-        "findings": {
-            "summary": summary,
-            "items": all_findings
-        }
-    }
+    "target": request.target,
+    "recon": recon_result,
+    "security_headers": header_results,
+    "findings": {
+        "summary": summary,
+        "items": all_findings
+    },
+    "vulnerabilities": vulnerability_results
+}
