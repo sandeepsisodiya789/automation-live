@@ -1,0 +1,53 @@
+{
+  "jQuery": {
+    "category": "JavaScript Library",
+    "patterns": [
+      "jquery(?:\\.min)?[-.]([0-9]+(?:\\.[0-9]+){1,2})",
+      "jQuery\\s+v?([0-9]+(?:\\.[0-9]+){1,2})"
+    ]
+  },
+
+  "Bootstrap": {
+    "category": "CSS Framework",
+    "patterns": [
+      "bootstrap(?:\\.min)?[-.]([0-9]+(?:\\.[0-9]+){1,2})",
+      "Bootstrap\\s+v?([0-9]+(?:\\.[0-9]+){1,2})"
+    ]
+  },
+
+  "DataTables": {
+    "category": "JavaScript Library",
+    "patterns": [
+      "datatables(?:\\.min)?[-.]([0-9]+(?:\\.[0-9]+){1,2})",
+      "jquery\\.dataTables(?:\\.min)?[-.]([0-9]+(?:\\.[0-9]+){1,2})"
+    ]
+  },
+
+  "Lodash": {
+    "category": "JavaScript Library",
+    "patterns": [
+      "lodash(?:\\.min)?[-.]([0-9]+(?:\\.[0-9]+){1,2})"
+    ]
+  },
+
+  "Moment.js": {
+    "category": "JavaScript Library",
+    "patterns": [
+      "moment(?:\\.min)?[-.]([0-9]+(?:\\.[0-9]+){1,2})"
+    ]
+  },
+
+  "React": {
+    "category": "Frontend Framework",
+    "patterns": [
+      "react(?:\\.production\\.min|\\.development\\.min)?[-.]([0-9]+(?:\\.[0-9]+){1,2})"
+    ]
+  },
+
+  "Vue.js": {
+    "category": "Frontend Framework",
+    "patterns": [
+      "vue(?:\\.min)?[-.]([0-9]+(?:\\.[0-9]+){1,2})"
+    ]
+  }
+}
