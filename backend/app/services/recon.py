@@ -99,18 +99,14 @@ def check_live(target):
     parsed = urlparse(base_url)
     hostname = parsed.hostname
 
-    # For explicit localhost/IP URLs, try requested URL first.
+    # Try the explicitly supplied URL first.
     urls = [base_url]
 
-    if not (
-        hostname == "localhost"
-        or is_ip(hostname)
-        or parsed.port
-    ):
-        urls = [
-            f"https://{hostname}",
-            f"http://{hostname}"
-        ]
+    # If HTTPS fails, also try HTTP.
+    if base_url.startswith("https://"):
+        urls.append(
+            "http://" + base_url[len("https://"):]
+        )
 
     for url in urls:
         try:
@@ -120,7 +116,8 @@ def check_live(target):
                 allow_redirects=True,
                 headers={
                     "User-Agent": "Automation-Live/0.1"
-                }
+                },
+                verify=False
             )
 
             return {
