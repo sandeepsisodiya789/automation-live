@@ -20,7 +20,7 @@ function App() {
 
     try {
       const response = await axios.post(
-        "http://127.0.0.1:8000/scan/full",
+        "https://automation-live-api.onrender.com/scan/full",
         {
           target: target.trim()
         }
@@ -40,7 +40,7 @@ const liveAssets =
         liveAssets.map(async (asset) => {
           try {
             const securityResponse = await axios.post(
-              "http://127.0.0.1:8000/scan/security-headers",
+              "https://automation-live-api.onrender.com/scan/security-headers",
               {
                 target: asset.url
               }
