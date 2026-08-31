@@ -68,7 +68,8 @@ const liveAssets =
   findings: response.data.findings || {
     summary: {},
     items: []
-  }
+  },
+  vulnerabilities: response.data.vulnerabilities || []
 });
 
     } catch (err) {
@@ -347,6 +348,140 @@ const liveAssets =
             {/* =========================
                 SECURITY HEADERS
             ========================== */}
+{/* =========================
+    VULNERABILITY INTELLIGENCE
+========================== */}
+
+<section className="panel">
+
+  <div className="panel-title">
+
+    <h2>
+      Vulnerability Intelligence
+    </h2>
+
+    <span>
+      NVD-based analysis
+    </span>
+
+  </div>
+
+  {(!result.vulnerabilities ||
+    result.vulnerabilities.length === 0) ? (
+
+    <p className="muted">
+      No vulnerability intelligence available.
+    </p>
+
+  ) : (
+
+    <div className="vulnerability-list">
+
+      {result.vulnerabilities.map(
+        (item, index) => (
+
+          <div
+            className="vulnerability-tech"
+            key={index}
+          >
+
+            <div className="vulnerability-tech-header">
+
+              <div>
+
+                <strong>
+                  {item.technology}
+                </strong>
+
+                <small>
+                  Version {item.version}
+                </small>
+
+              </div>
+
+              <span className="cve-count">
+                {item.cves?.length || 0} CVEs
+              </span>
+
+            </div>
+
+            {item.cves?.length === 0 ? (
+
+              <p className="vulnerability-none">
+                No potentially affected CVEs identified.
+              </p>
+
+            ) : (
+
+              <div className="cve-list">
+
+                {item.cves.map(
+                  (cve, cveIndex) => (
+
+                    <div
+                      className="cve-row"
+                      key={cveIndex}
+                    >
+
+                      <div className="cve-main">
+
+                        <strong>
+                          {cve.id}
+                        </strong>
+
+                        <span>
+                          {cve.description}
+                        </span>
+
+                      </div>
+
+                      <div className="cve-meta">
+
+                        <span
+                          className={
+                            `severity ${
+                              cve.severity?.toLowerCase() ||
+                              "unknown"
+                            }`
+                          }
+                        >
+                          {cve.severity}
+                        </span>
+
+                        {cve.score !== null &&
+                          cve.score !== undefined && (
+                            <small>
+                              CVSS {cve.score}
+                            </small>
+                          )}
+
+                        <small>
+                          {cve.status ||
+                            "Potentially Affected"}
+                        </small>
+
+                      </div>
+
+                    </div>
+
+                  )
+                )}
+
+              </div>
+
+            )}
+
+          </div>
+
+        )
+      )}
+
+    </div>
+
+  )}
+
+</section> 
+
 {/* =========================
     SECURITY FINDINGS
 ========================== */}

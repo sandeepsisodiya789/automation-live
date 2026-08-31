@@ -387,3 +387,132 @@ button:disabled {
   }
 }
 
+/* =========================
+   Vulnerability Intelligence
+========================= */
+
+.vulnerability-list {
+  margin-top: 18px;
+}
+
+.vulnerability-tech {
+  background: #0c1118;
+  border: 1px solid #202833;
+  border-radius: 12px;
+  padding: 18px;
+  margin-bottom: 14px;
+}
+
+.vulnerability-tech-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 12px;
+}
+
+.vulnerability-tech-header strong {
+  display: block;
+  font-size: 16px;
+}
+
+.vulnerability-tech-header small {
+  display: block;
+  color: #7f8b99;
+  margin-top: 4px;
+}
+
+.cve-count {
+  color: #7f8b99;
+  font-size: 12px;
+}
+
+.vulnerability-none {
+  color: #7f8b99;
+  font-size: 13px;
+  margin: 8px 0 0;
+}
+
+.cve-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cve-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 14px;
+  border: 1px solid #202833;
+  border-radius: 9px;
+  background: #111720;
+}
+
+.cve-main {
+  min-width: 0;
+  flex: 1;
+}
+
+.cve-main strong {
+  display: block;
+  color: #e8edf2;
+  margin-bottom: 6px;
+}
+
+.cve-main span {
+  display: block;
+  color: #7f8b99;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.cve-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.cve-meta small {
+  color: #7f8b99;
+  font-size: 11px;
+}
+
+.severity.critical {
+  color: #ff4d5a;
+}
+
+.severity.high {
+  color: #ff7a7a;
+}
+
+.severity.medium {
+  color: #f5c451;
+}
+
+.severity.low {
+  color: #7fa7ff;
+}
+
+.severity.unknown {
+  color: #7f8b99;
+}
+
+@media (max-width: 768px) {
+
+  .cve-row {
+    flex-direction: column;
+  }
+
+  .cve-meta {
+    align-items: flex-start;
+  }
+
+  .vulnerability-tech-header {
+    align-items: flex-start;
+  }
+
+}
